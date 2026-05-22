@@ -1,0 +1,51 @@
+<html th:replace="~{Seller/Sellerbase::layout(~{::main})}">
+	<body>
+		<main>
+			<div class="row">
+				<div class="col-sm-12">
+					<div class="card shadow">
+						<div class="card-header bg-primary">
+							<h4 class="text-center m-0 text-white">Feedbacks</h4>
+						</div>														
+						<div class="card-body">
+							<div class="table-responsive">
+								<div class="table table-bordered">	
+										
+								<table id="example">
+									<thead>
+										<tr>
+											<th>Sr No.</th>
+											<th>Product pic</th>
+											<th>Product Name</th>
+											<th>Buyer Name</th>
+											<th>Seller Name</th>
+											<th>Rating</th>
+											<th>Message</th>
+											<th>Submitted Date</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr th:each="feedback ,srno : ${feedbacks}">
+											<td th:text="${srno.index+1}"></td>
+											<td>
+    											<img th:src="@{'/feedback/' + ${feedback.image}}"  width="80" height="80"/>
+        
+											</td>
+											<td th:text="${feedback.product.productName}"></td>
+											<td th:text="${feedback.user.name}"></td>
+											 <td th:text="${feedback.product.seller.name}" ></td>
+											<td th:text="${feedback.rating}"></td>
+											<td th:text="${feedback.message}"></td>
+											<td th:text="${#temporals.format(feedback.submittedAt, 'dd-MMM-yyyy hh:mm')}"></td>
+										</tr>
+									</tbody>
+									</table>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</main>
+	</body>
+</html>

@@ -1,0 +1,218 @@
+<html th:replace="~{Admin/Adminbase::layout(~{::main})}">
+	<body>
+		<main>
+		<style>
+		.dashboard-container {
+    padding: 30px;
+}
+
+.dashboard-title {
+    font-size: 28px;
+    font-weight: 600;
+    color: #1abc9c;
+    margin-bottom: 30px;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.card-box {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    transition: all 0.4s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Hover background color effect */
+.card-box::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 0%;
+    background: linear-gradient(135deg, #48d1b8, #2eccb6);
+    transition: 0.4s ease;
+    z-index: 0;
+}
+
+.card-box:hover::before {
+    height: 100%;
+}
+
+/* Text and icon above background */
+.card-box i,
+.card-box h6,
+.card-box h4 {
+    position: relative;
+    z-index: 1;
+    transition: 0.4s ease;
+}
+
+.card-box i
+{
+	font-size:20px;
+}
+/* Text white on hover */
+.card-box:hover i,
+.card-box:hover h6,
+.card-box:hover h4 {
+    color: #ffffff;
+}
+
+/* Slight lift effect */
+.card-box:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+		</style>
+		
+			<div class="dashboard-container">
+    <h2 class="dashboard-title">
+        <i class="bi bi-speedometer2"></i> Admin Dashboard
+    </h2>
+
+    <div class="dashboard-cards">
+        <div class="card-box">
+            <i class="bi bi-shop text-success"></i>
+            <h6>Sellers</h6>
+            <h4 th:text="${sellerCount}">0</h4>
+        </div>
+
+        <div class="card-box">
+            <i class="bi bi-people text-primary"></i>
+            <h6>Buyers</h6>
+            <h4 th:text="${buyerCount}">0</h4>
+        </div>
+
+        <div class="card-box">
+            <i class="bi bi-box text-warning"></i>
+            <h6>Products</h6>
+            <h4 th:text="${productCount}">0</h4>
+        </div>
+
+        <div class="card-box">
+            <i class="bi bi-cart text-danger"></i>
+            <h6>Orders</h6>
+            <h4 th:text="${orderCount}">0</h4>
+        </div>
+
+        <div class="card-box">
+            <i class="bi bi-tags text-info"></i>
+            <h6>Categories</h6>
+            <h4 th:text="${categoryCount}">0</h4>
+        </div>
+
+        <div class="card-box">
+            <i class="bi bi-envelope text-secondary"></i>
+            <h6>Enquiries</h6>
+            <h4 th:text="${enquiryCount}">0</h4>
+        </div>
+    </div>
+
+    <div class="dashboard-cards mt-4">
+        <div class="card-box">
+            <i class="bi bi-x-circle text-danger"></i>
+            <h6>Cancelled Orders</h6>
+            <h4 th:text="${cancelledOrders}">0</h4>
+        </div>
+
+        <div class="card-box">
+            <i class="bi bi-hourglass-split text-warning"></i>
+            <h6>Pending Orders</h6>
+            <h4 th:text="${confirmedOrders}">0</h4>
+        </div>
+
+        <div class="card-box">
+            <i class="bi bi-truck text-success"></i>
+            <h6>Delivered Orders</h6>
+            <h4 th:text="${deliveredOrders}">2</h4>
+        </div>
+    </div>
+</div>
+
+<!-- Charts + Recent Activity  -->
+<div class="row g-4 mt-5">
+	<!-- Orders overview charts -->
+	<div class="col-lg-8">
+		<div class="card shadow-sm border-0 rounded-3">
+			<div class="card-header bg-success text-white fw-bold">
+				<i class="bi bi-bar-chart-fill me-2"></i>Orders Overview
+			</div>
+			<div class="card-body">
+				<canvas id="ordersChart" height="150"></canvas>
+			</div>
+		</div>
+	</div>
+	<div class="col-lg-4">
+		<div class="card shadow-sm border-0 rounded-3">
+			<div class="card-header bg-info text-white fw-bold">
+				<i class="bi bi-chat-dots-fill me-2"></i>Recent Enquiries
+			</div>
+			<div class="card-body">
+				<ul class="list-group list-group-flush" style="max-height:300px; overflow-y:auto;">
+					<li class="list-group-item" th:each="enq: ${recentEnquiries}">
+						<strong th:text="${enq.name}">Name</strong>
+						<small class="text-muted d-block" th:text="${#temporals.format(enq.enquiryDate,'dd MMM yyyy')}">Date</small>
+						<span class="text-truncate d-block" style="max-width:220px;" th:text="${enq.message}">Message</span>
+					</li>
+				</ul>
+				<div class="text-center mt-2">
+					<a th:href="@{Enquiry}" class="btn btn-outline-success btn-sm">View All</a>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+		
+		<!-- Chart.js -->
+		<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+		<script th:inline="javascript">
+			const ctx = document.getElementById('ordersChart');
+			const orderMonths = [[${orderMonths}]];
+			const orderCounts = [[${orderCounts}]];
+			
+			new Chart(ctx, {
+				type: 'line',
+				data: {
+					labels: orderMonths,
+					datasets: [{
+						label: 'Orders',
+						data: orderCounts,
+						borderColor: 'green',
+						backgroundColor: 'rgba(0, 128, 0, 0.1)',
+						borderWidth: 2,
+						tension: 0.3,
+						fill: true,
+						pointRadius: 5
+					}]
+				}
+			});
+		</script>
+		<!-- Hover & Animation Styles  -->
+		
+		<style>
+				.stat-card
+				{
+					transition : transform 0.2s, box-shadow 0.2s;
+					cursor:pointer;
+				}
+				.stat-card:hover
+				{
+					transform: translateY(-5px);
+					box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+				}
+			</style>
+			
+		</main>
+	</body>
+</html>

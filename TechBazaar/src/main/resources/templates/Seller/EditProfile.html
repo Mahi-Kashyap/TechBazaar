@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Seller Register|TechBzaar</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<style>
+/* ===== PAGE BACKGROUND ===== */
+body{
+    background: linear-gradient(135deg, #ecfdf5, #f8fafc);
+    font-family: "Segoe UI", Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+/* ===== CARD ===== */
+.register-card{
+    border: none;
+    border-radius: 18px;
+    background: #ffffff;
+}
+
+/* Shadow */
+.shadow-soft{
+    box-shadow: 0 20px 45px rgba(0,0,0,0.12);
+}
+
+/* ===== HEADING ===== */
+.register-title{
+    color: #1f2933;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+}
+
+/* ===== LABELS ===== */
+label{
+    font-size: 14px;
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 6px;
+}
+
+/* ===== INPUTS ===== */
+.form-control{
+    border-radius: 12px;
+    padding: 12px 14px;
+    border: 1px solid #d1d5db;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus{
+    border-color: #10b981;
+    box-shadow: 0 0 0 0.15rem rgba(16,185,129,0.25);
+}
+
+/* ===== INPUT GROUP (ICON STYLE) ===== */
+.input-group-text{
+    background: #f9fafb;
+    border: 1px solid #d1d5db;
+    color: #10b981;
+}
+
+.input-group .form-control{
+    border-left: none;
+}
+
+.input-group-text:first-child{
+    border-radius: 12px 0 0 12px;
+}
+
+.input-group-text:last-child{
+    border-radius: 0 12px 12px 0;
+}
+
+/* ===== SELECT ===== */
+select.form-control{
+    cursor: pointer;
+}
+/* ===== SELECT SAME AS INPUT ===== */
+.custom-select{
+    appearance: none;
+    background-color: #ffffff;
+    cursor: pointer;
+}
+
+.custom-select:focus{
+    border-color: #10b981;
+    box-shadow: 0 0 0 0.15rem rgba(16,185,129,0.25);
+}
+
+/* ===== SELECT DROPDOWN OPTION COLOR ===== */
+select.custom-select option {
+    color: #10b981;  /* Emerald green text */
+    background-color: #ffffff; /* White background */
+}
+
+/* Optional: placeholder color */
+select.custom-select option[value=""] {
+    color: #10b981; /* Emerald for placeholder */
+}
+
+/* ===== BUTTON ===== */
+.btn-register{
+    background: linear-gradient(135deg, #10b981, #059669);
+    border: none;
+    padding: 10px 34px;
+    border-radius: 30px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.btn-register:hover{
+    background: linear-gradient(135deg, #059669, #047857);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(16,185,129,0.4);
+}
+</style>
+
+  </head>
+  <body>
+  <div class="container-fluid">
+       <div class="row">
+          <div class="col-sm-8 mx-auto">
+            <div class="card shadow-soft p-5 register-card">
+            <h4 class="text-center mb-4 register-title">Create your account</h4>
+               <form th:action="@{/Seller/EditProfile}" method="post" th:object="${dto}">
+                  <div class="row">
+                  <input th:field="*{id}" type="hidden">
+                   <div class="col-sm-6 mt-3">
+  					<label>Enter Your Name</label>
+  					<div class="input-group">
+   					 <span class="input-group-text"><i class="bi bi-person"></i></span>
+   						 <input type="text" th:field="*{name}" class="form-control" required>
+  					</div>
+					</div>
+
+                    <div class="col-sm-6 mt-3">
+  					<label>Enter Your Email</label>
+ 					 <div class="input-group">
+    					<span class="input-group-text"><i class="bi bi-envelope"></i></span>
+   							 <input type="email" th:field="*{email}" class="form-control" required>
+ 						 </div>
+					</div>
+
+                  <div class="col-sm-6 mt-3">
+  					<label>Enter your Contact No.</label>
+  						<div class="input-group">
+   						 <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+    						<input type="text" th:field="*{contactNo}" pattern="[6-9]\d{9}" class="form-control" required>
+  						</div>
+					</div>
+
+           
+
+                  <div class="col-sm-6 mt-3">
+ 					<label>Select Gender</label>
+ 					 <div class="input-group">
+   					 <span class="input-group-text">
+      				<i class="bi bi-gender-ambiguous"></i>
+    				</span>
+   				 <select th:field="${dto.gender}" class="form-control custom-select" required>
+     	 			<option value="">--Select Gender--</option>
+     	 			<option value="Male">Male</option>
+      			    <option value="Female">Female</option>
+     	 			<option value="Other">Other</option>
+   				 </select>
+ 				 </div>
+				</div>
+				
+				<div class="col-sm-6 mt-3">
+  					<label>Enter Your Aadhar Number</label>
+  					<div class="input-group">
+   					 <span class="input-group-text"><i class="bi bi-person"></i></span>
+   						 <input type="text" th:field="*{aadharNo}" class="form-control" required>
+  					</div>
+					</div>
+				<div class="col-sm-6 mt-3">
+  					<label>Enter Your Pancard Number</label>
+  					<div class="input-group">
+   					 <span class="input-group-text"><i class="bi bi-credit-card-2-front"></i></span>
+   						 <input type="text" th:field="*{panCard}" class="form-control" required>
+  					</div>
+					</div>
+				<div class="col-sm-6 mt-3">
+  					<label>Enter GST Number</label>
+  					<div class="input-group">
+   					 <span class="input-group-text"><i class="bi bi-receipt"></i></span>
+   						 <input type="text" th:field="*{gstno}" class="form-control" required>
+  					</div>
+					</div>
+				<div class="col-sm-6 mt-3">
+  					<label>Enter your Address</label>
+  					<div class="input-group">
+   					 <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
+   						 <textarea row="1" th:field="*{address}" class="form-control" required></textarea>
+  					</div>
+					</div>
+                    <div class="col-sm-12 mt-3 text-center">
+                      <button type="submit" class="btn btn-register mt-4">Register</button>
+                    </div>
+                  </div>
+               </form>
+            </div>
+          </div>
+       </div>
+     </div>
+    
+    <script>
+		function togglePassword(){
+  		const pass = document.getElementById("password");
+  		pass.type = pass.type === "password" ? "text" : "password";
+}
+	</script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <script type="text/javascript">
+  var msg = "[[${msg}]]";
+  if(msg!="")
+	  {
+	  	alert(msg);
+	  }
+  </script>
+  </body>
+</html>

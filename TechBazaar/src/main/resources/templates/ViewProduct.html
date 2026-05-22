@@ -1,0 +1,458 @@
+<html th:replace="~{base::layout(~{::main})}">
+<body>
+	<main>
+		<style>
+#minDetail {
+	max-height: 66vh;
+	overflow-y: scroll;
+}
+
+.review-card{
+border-radius:10px;
+background:white;
+padding:12px;
+transition:0.25s;
+}
+
+.review-card:hover{
+transform:translateY(-4px);
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.rounded-4 {
+	border-radius: 14px;
+}
+
+.hide-scrollbar {
+	overflow-y: scroll;
+}
+
+/* Chrome, Edge, Safari */
+.hide-scrollbar::-webkit-scrollbar {
+	display: none;
+}
+
+/* Firefox */
+.hide-scrollbar {
+	scrollbar-width: none;
+}
+
+/* IE & Edge old */
+.hide-scrollbar {
+	-ms-overflow-style: none;
+}
+
+</style>
+		<div class="row my-4">
+			<div class="col-lg-11 col-xl-10 mx-auto">
+				<div class="row g-4 align-items-stretch">
+					<div
+						class="col-lg-4 col-md-6 mt-2 p-2 rounded-4 shadow-lg bg-white h-100">
+						<img id="mainImage" class="img-fluid rounded-4 mt-4"
+							alt="image not found"
+							style="height: 320px; object-fit: cover; cursor: pointer;"
+							th:src="@{'/ProductImages/'+${product.productImages[0]}}">
+						<div class="d-flex gap-2 mt-3 overflow-auto">
+							<div th:each="img : ${product.productImages}">
+								<img alt="img not found" onmouseenter="previewImage(this)"
+									class="rounded border" onclick="previewImage(this)"
+									style="width: 75px; height: 75px; object-fit: cover; cursor: pointer;"
+									th:src="@{'/ProductImages/'+${img}}">
+							</div>
+						</div>
+						<div class="d-flex mt-4">
+							<button th:onclick="addToCart('[[${product.id}]]')"
+								class="btn btn-dark rounded-pill w-50 m-1"
+								th:disabled="${product.status.name()=='OUT_OF_STOCK'}">Add
+								to Cart</button>
+
+							<button class="btn bg-warning rounded-pill w-50 m-1"
+								th:onclick="buyNow([[${product.id}]])"
+								th:disabled="${product.status.name()=='OUT_OF_STOCK'}">Buy
+								now</button>
+						</div>
+					</div>
+					<div
+						class="col-lg-4 col-md-6 mt-2 ms-3 shadow-lg p-4 rounded-4 bg-white h-100">
+						<div class="card border-0 hide-scrollbar" style="height: 600px;">
+							<!-- Title -->
+							<h3 class="text-blue" th:text="${product.productName}"></h3>
+							<p class="d-flex justify-content-between p-1">
+								<span class="badge p-2 bg-success m-0"
+									th:text="${product.discount + '% OFF'}"></span> <i> <span
+									class="text-info fs-5" th:text="${product.brandName}"
+									style="text-transform: capitalize;"></span>
+								</i>
+							</p>
+							<!-- Price Section -->
+							<div class="mb-1">
+								<div class="d-flex align-items-center gap-3 ps-2">
+									<del class="text-muted" th:text="'₹'+${product.pricePerUnit}"></del>
+
+									<h3 class="fw-bold text-dark m-0"
+										th:text="'₹'+${product.finalPrice}"></h3>
+								</div>
+							</div>
+							<hr>
+							<!-- Stock -->
+							<p class="fs-5 text-muted m-0">
+								Status : <i> <span class="fw-bold text-success fs-6"
+									th:text="${product.status}"></span></i>
+							</p>
+							<p class="m-0">
+								Available Quantity : <i> <span
+									class="fs-5 fw-bold text-blue"
+									th:text="${product.quantityAvailable}"></span>
+								</i>
+							</p>
+							<hr>
+							<!-- Shipping -->
+							<h4 class="fw-bold mb-2">🚚 Shipping Details</h4>
+
+							<p class="m-0 ">
+								Shipping Type : <span th:text="${product.shippingType}"></span>
+								<span class="text-primary">( <i
+									class="bi bi-gift me-2 text-warning"></i>)
+								</span>
+							</p>
+
+							<p class="" th:if="${product.shippingType != 'Free'}">
+								Shipping Charge : <span th:text="${'₹'+product.shippingCharge}"></span>
+							</p>
+							<p>
+								<i class="bi bi-clock me-2"></i> Delivery : <span
+									th:text="${product.minDeliveryDays}"></span> - <span
+									th:text="${product.maxDeliveryDays}"></span> Days
+							</p>
+							<p class="text-muted">
+								COD : <i> <span class="text-success fs-6 fw-bold"
+									th:text="${product.codAvailable ? 'Available' : 'Not Available'}"></span>
+								</i>
+							</p>
+
+							<hr>
+							<!-- Description -->
+							<!--  -->
+							<div class="accordion" id="productAccordion">
+								<!-- Description -->
+								<div class="accordion-item">
+									<h2 class="accordion-header">
+										<button class="accordion-button" type="button"
+											data-bs-toggle="collapse" data-bs-target="#description">
+											<i class="bi bi-card-text me-2 fs-5" style="color: #0d6efd;"></i>
+											Product Description
+										</button>
+									</h2>
+
+									<div id="description" class="accordion-collapse collapse show"
+										data-bs-parent="#productAccordion">
+										<div class="accordion-body">
+											<p th:text="${product.productDescription}"></p>
+										</div>
+									</div>
+								</div>
+
+								<!-- Warranty -->
+								<div class="accordion-item">
+									<h2 class="accordion-header">
+										<button class="accordion-button collapsed" type="button"
+											data-bs-toggle="collapse" data-bs-target="#warranty">
+											<i class="bi bi-shield-check me-2 fs-5"
+												style="color: #198754;"></i> Warranty
+										</button>
+									</h2>
+
+									<div id="warranty" class="accordion-collapse collapse"
+										data-bs-parent="#productAccordion">
+										<div class="accordion-body">
+											<p th:if="${product.warranty}">
+												Duration: <span
+													th:text="${product.warrantyDuration} + ' ' + ${product.warrantyUnit}"></span><br>
+												Terms: <span th:text="${product.warrantyTerms}"></span>
+											</p>
+											<p th:if="${!product.warranty}">No warranty available.</p>
+										</div>
+									</div>
+								</div>
+								<!-- Return Policy -->
+								<div class="accordion-item">
+									<h2 class="accordion-header">
+										<button class="accordion-button collapsed" type="button"
+											data-bs-toggle="collapse" data-bs-target="#returnPolicy">
+											<i class="bi bi-arrow-repeat me-2 fs-5"
+												style="color: #fd7e14;"></i> Return Policy
+										</button>
+									</h2>
+
+									<div id="returnPolicy" class="accordion-collapse collapse"
+										data-bs-parent="#productAccordion">
+										<div class="accordion-body">
+											<p th:if="${product.returnAvailable}">
+												Return Days: <span th:text="${product.returnDays}"></span><br>
+												Conditions: <span th:text="${product.returnConditions}"></span>
+											</p>
+											<p th:if="${!product.returnAvailable}">Returns not
+												available.</p>
+										</div>
+									</div>
+								</div>
+
+								<!-- Cancellation -->
+								<div class="accordion-item">
+									<h2 class="accordion-header">
+										<button class="accordion-button collapsed" type="button"
+											data-bs-toggle="collapse" data-bs-target="#cancellation">
+											<i class="bi bi-x-circle me-2 fs-5" style="color: #dc3545;"></i>
+											Cancellation Policy
+										</button>
+									</h2>
+
+									<div id="cancellation" class="accordion-collapse collapse"
+										data-bs-parent="#productAccordion">
+										<div class="accordion-body">
+											<p
+												th:text="${product.cancellationAllowed ? 'Cancellation allowed' : 'Cancellation not allowed'}"></p>
+										</div>
+									</div>
+								</div>
+
+							</div>
+							<!--  -->
+						</div>
+					</div>
+					<div
+						class="col-lg-3 col-md-12 mt-2 ms-3  shadow-lg rounded-4 bg-white h-100 ">
+						<!-- ===== Seller Card ===== -->
+						<div class=" card border-0 shadow-sm p-3 rounded-4 mb-3">
+							<h6 class="fw-bold mb-2">
+								<i class="bi bi-shop text-primary me-1"></i> Sold By
+							</h6>
+
+							<p class="mb-1 fw-semibold" th:text="${product.seller.name}">
+							</p>
+
+							<span class="badge bg-success mb-2"> Trusted Seller </span>
+
+							<button class="btn btn-outline-primary btn-sm w-100">
+								Visit Store</button>
+						</div>
+
+						<!-- ===== Delivery Info ===== -->
+						<div class="card border-0 shadow-sm p-3 rounded-4 mb-3">
+							<h6 class="fw-bold">
+								<i class="bi bi-truck text-success me-1"></i> Delivery
+							</h6>
+
+							<p class="small mb-1">
+								Delivered in <b th:text="${product.maxDeliveryDays}"></b> Days
+							</p>
+
+							<p class="small text-success m-0">✔ Fast Dispatch</p>
+							<p class="small text-success m-0">✔ Safe Packaging</p>
+						</div>
+
+						<!-- ===== Secure Payment ===== -->
+						<div class="card border-0 shadow-sm p-3 rounded-4 mb-3">
+							<h6 class="fw-bold">
+								<i class="bi bi-shield-lock text-info me-1"></i> Secure Payment
+							</h6>
+
+							<p class="small m-0">🔒 100% Secure Checkout</p>
+
+							<p class="small m-0" th:if="${product.codAvailable}">💵 Cash
+								On Delivery Available</p>
+
+							<p class="small text-muted m-0">UPI • Card • Net Banking</p>
+						</div>
+						<!-- ===== Urgency Section ===== -->
+						<div
+							class="card border-0 shadow-sm p-3 rounded-4 text-center mt-3 mb-3">
+							<p class="text-danger fw-bold mb-1">⚡ Hurry!</p>
+
+							<p class="small mb-0">
+								Only <span class="fw-bold"
+									th:text="${product.quantityAvailable}"> </span> items left
+							</p>
+						</div>
+
+					</div>
+					<!--  -->
+				</div>
+
+				<div class="row mt-5">
+					<div class="col-sm-12 p-0">
+						<h4 class="mb-4 fw-bold text-center bg-blue text-warning p-2">Customer
+							Ratings & Product Details</h4>
+						<!-- ===== TOP BUTTONS ===== -->
+						<ul class="nav nav-pills mb-4">
+							<li class="nav-item">
+								<button class="nav-link active fw-bold" data-bs-toggle="pill"
+									data-bs-target="#rating">⭐ Ratings & Feedback</button>
+							</li>
+							<li class="nav-item">
+								<button class="nav-link fw-bold" data-bs-toggle="pill"
+									data-bs-target="#highlights">🔥 Product Highlights</button>
+							</li>
+							<li class="nav-item">
+								<button class="nav-link fw-bold" data-bs-toggle="pill"
+									data-bs-target="#images">🖼 Feedback Images</button>
+							</li>
+						</ul>
+						<!-- ===== SINGLE CONTENT AREA ===== -->
+						<div class="tab-content">
+							<!-- ⭐ Ratings TAB -->
+							<div class="tab-pane fade show active" id="rating">
+								<div class="card shadow-sm border-0 p-4 mx-auto mb-4" style="max-width:900px;">
+									<div class="row align-items-center">
+
+										<div class="col-md-3 text-center">
+											<h2 class="fw-bold text-warning">
+												<span
+													th:text="${feedbacks.size() > 0 ? feedbacks[0].rating : 0}"></span>
+											</h2>
+
+											<div class="fs-5 text-warning">⭐⭐⭐⭐⭐</div>
+
+											<small class="text-muted"
+												th:text="${feedbacks.size()} + ' ratings'"> </small>
+										</div>
+
+										<div class="col-md-9">
+
+											<div class="d-flex align-items-center mb-1">
+												<small class="me-2">5 ⭐</small>
+												<div class="progress w-100" style="height: 8px;">
+													<div class="progress-bar bg-warning" style="width: 70%"></div>
+												</div>
+											</div>
+
+											<div class="d-flex align-items-center mb-1">
+												<small class="me-2">4 ⭐</small>
+												<div class="progress w-100" style="height: 8px;">
+													<div class="progress-bar bg-warning" style="width: 50%"></div>
+												</div>
+											</div>
+
+											<div class="d-flex align-items-center mb-1">
+												<small class="me-2">3 ⭐</small>
+												<div class="progress w-100" style="height: 8px;">
+													<div class="progress-bar bg-warning" style="width: 30%"></div>
+												</div>
+											</div>
+
+										</div>
+
+									</div>
+								</div>
+								<div th:if="${#lists.isEmpty(feedbacks)}"
+									class="text-center text-muted p-4">No Reviews Yet</div>
+								<div class="row g-3" th:if="${!#lists.isEmpty(feedbacks)}">
+									<!-- Review Card -->
+									<div class="col-lg-4 col-md-6 col-sm-12"
+										th:each="fb : ${feedbacks}">
+										<div class="card shadow-sm border-0 p-3 review-card">
+											<div class="card-body">
+												<div class="rating-star mb-2">
+													<span th:each="i : ${#numbers.sequence(1, fb.rating)}">⭐</span>
+												</div>
+
+												<div class="d-flex gap-3 align-items-start">
+
+													<img th:if="${fb.image != null}"
+														th:src="@{'/feedback/' + ${fb.image}}" class="rounded"
+														style="width: 90px; height: 90px; object-fit: cover;">
+
+													<div>
+														<p class="mb-1 fw-semibold" th:text="${fb.message}"></p>
+
+														<small class="text-muted"> 👤 <span
+															th:text="${fb.user.name}"></span>
+														</small>
+													</div>
+
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<!-- 🔥 Highlights TAB -->
+							<div class="tab-pane fade" id="highlights">
+								<div class="card shadow-sm border-0 p-3">
+									<h5 class="fw-bold mb-3">🔥 Product Highlights</h5>
+									<ul class="list-unstyled small mb-0">
+										<li class="mb-2"><i
+											class="bi bi-patch-check-fill text-success me-2"></i> Genuine
+											Product</li>
+										<li class="mb-2"><i
+											class="bi bi-arrow-repeat text-warning me-2"></i> Easy Return
+											Policy</li>
+										<li class="mb-2"><i
+											class="bi bi-shield-check text-primary me-2"></i> Warranty
+											Support</li>
+										<li><i class="bi bi-headset text-danger me-2"></i> 24×7
+											Customer Support</li>
+									</ul>
+								</div>
+							</div>
+							<!-- 🖼 Images TAB -->
+							<div class="tab-pane fade" id="images">
+
+								<div th:if="${#lists.isEmpty(feedbacks)}"
+									class="text-center text-muted p-4">No Feedback Images Yet
+								</div>
+								<div class="row text-center">
+									<div class="col-md-3 mb-3" th:each="fb : ${feedbacks}"
+										th:if="${fb.image != null}">
+										<img th:src="@{'/feedback/' + ${fb.image}}"
+											class="img-fluid rounded shadow"
+											style="height: 250px; width: 100%; object-fit: cover; cursor: pointer;">
+									</div>
+
+									<!--   <div class="col-md-3 mb-3">
+					                <img src="https://via.placeholder.com/200"
+					                     class="img-fluid rounded shadow">
+					            </div>
+					
+					            <div class="col-md-3 mb-3">
+					                <img src="https://via.placeholder.com/200"
+					                     class="img-fluid rounded shadow">
+					            </div> -->
+
+								</div>
+
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<script type="text/javascript">
+	        // add to cart
+			function addToCart(productId) {
+				fetch('/product/addToCart/'+productId,{
+					method : 'POST'
+				})
+				.then(res => res.json())
+				.then(data => {
+					alert(data.message);
+					document.getElementById("cartItemCount").innerText=data.count;
+				})
+				.catch(err => {
+					console.log(err);
+				});
+			}
+			//buy now
+			function buyNow(productId)
+				{
+					window.location.href = "/checkout?productId=" + productId + "&qty=1";
+				}
+			
+			//Image Change effect
+			function previewImage(element){
+            document.getElementById("mainImage").src = element.src;
+            }
+		</script>
+	</main>
+</body>
+</html>

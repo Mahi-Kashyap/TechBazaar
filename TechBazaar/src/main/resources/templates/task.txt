@@ -1,0 +1,82 @@
+02/02/2026
+Homework
+	1. 100% compulsory seller registration  ✏
+	2. 100% Admin--> Manage users (buyers) need to complete -----   jaise manage sellers bana hai vaise banana hai ✏
+	3. Make sure change password 100% should be completed if possible ✏
+	4. Need to complete admin--> add category --> insertion(save) logic should be completed 100% ✏
+	5. Show product category on Add category page in table (srno,category name , description, active status(anchor button)) if possible
+	6. Complete enquiry module 50%
+		a-> create enquiry model
+		b-> create enquiry repository
+		c-> create enquiry dto
+		d-> create enquiry service
+		
+		e-> complete form to controler logic then save into database 
+		f-> show the enquiry data to Admin -> Enquiry menu
+		
+	Save Enquiry(MainController) | show Enquiry(AdminController)
+	
+-------------------------------------------------------------------------
+	Enquiry Entity :-
+	 id
+	 name
+	 contactNO
+	 email
+	 title
+	 message
+	 enquiryDate
+--------------------------------------------------------------------------
+	 
+***********************************************************************************************************
+04/02/26 Homework
+	1. Create update profile pic for seller   
+	2. Change password for seller
+	3. Update profile of seller email ko chor ko
+	4. Seller Dashboard ke sabhi page ki mapping karni hai
+
+***********************************************************************************************************
+07/02/26  Homework
+	1. Create view Profile page bs link karana hai       ---> complete ho gaya work
+	2. complete change password with logic in user        ---> complete ho gaya work
+	3. Products me card banane hai clickable               ---> complete ho gaya work
+	4. About us complete                                    ---> complete ho gaya work bs designing baki hai 
+	5. Contact us complete             ---> complete ho gaya work bs designing baki hai 
+	6. User ke profile me eak aur dropdown add karna hai save address           ---> complete ho gaya work
+	 
+	 
+***********************************************************************************************************
+18/02/26 Home work
+
+1. Complete All Pages(Home, About , Contact, Orders, Products , ViewProduct)    # Mostly completed 
+2. Complete My Orders Page
+3. Apply String Formatting with Abbreviate ---> for Manage Prodcut(seller)  #completed
+4. My Order Page ---> Card ---> Anchor Tag--> Order Tracking         #completed
+5. Complete Change Password---> Admin,seller,User                 #completed
+6. Edit User --> By user --- Edit Profile
+
+***********************************************************************************************************
+20/02/26  Home Work
+
+1. Create a feedback (Review) Model
+2. Create Repository
+3. Create DTO
+4. Create Service
+5. on viewOrder History page --->Click Write review ---> Open a form for write review--> then save the review into feeedback model from customer
+6. Show all the review to admin
+7. Model ---> (Entity)
+	1. Id
+	2. User Details 
+	3. Seller
+	4. Product
+	5. Rating(0-5)
+	6. Message
+	7. Upload 1 image of prodcut 
+	8. SubmittedAt
+	9. booleanActive    
+	
+***********************************************************************************************************
+21/02/26
+
+Admin ke dashboard par enquiry wala data static hai use dynamic karna hai enquiry page bana ke ...... Admin controller me code likha hai uska jake thik karna hai 
+enquiry repo bhi banana hai 
+				

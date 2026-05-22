@@ -1,0 +1,333 @@
+<html th:replace="~{base::layout(~{::main})}">
+	<body>
+		<main>
+			
+ <div class="container-fluid">
+  <!-- category baar start -->
+  <div class="container">
+    <div class="category-wrapper">
+      <div class="category-scroll">
+        <div class="category active">All</div>
+         <div class="category ">Mobile</div>
+        <div class="category ">Laptop</div>
+        <div class="category">Tablets</div>
+        <div class="category">Computers</div>
+        <div class="category">Smart Watches</div>
+        <div class="category">Accessories</div>
+        <div class="category">Refrigerator</div>
+        <div class="category">Air Conditioner</div>
+        <div class="category">Security Device</div>
+        <div class="category">Smart Gadgets</div>
+        <div class="category">cooler</div>
+        <div class="category">Storage & Networking</div>
+        <div class="category">Home Appliances</div>
+      </div>
+    </div>
+  </div>
+  <!-- category baar end -->
+  <!-- Banner / Slider start -->
+ <section class="banner-slider my-3">
+  <div class="container">
+   <!-- container ke andar slider -->
+    <div class="slider-container position-relative overflow-hidden">
+      
+      <div class="slider-track d-flex">
+        <!-- Slide 1 -->
+        <div class="slide">
+          <div class="banner-content d-flex justify-content-between align-items-center p-4 rounded-3"
+               style="background-color:#1f2a48; color:white;">
+            <div class="ms-5">
+              <h4>Best Deal Online on Smart Watches</h4>
+              <h1>SMART WEARABLE.</h1>
+              <p>UP to 80% OFF</p>
+            </div>
+            <div>
+              <img th:src="@{/images/w.png}" alt="Smart Watch" class="img-fluid me-5" height="200px" width="200px">
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide">
+          <div class="banner-content d-flex justify-content-between align-items-center p-4 rounded-3"
+               style="background-color:#1f2a48; color:white;">
+            <div class="ms-5">
+              <h4>Latest Deals on Smartphones</h4>
+              <h1>SMARTPHONES</h1>
+              <p>UP to 70% OFF</p>
+            </div>
+            <div>
+              <img src="/Images/phone.png" alt="Smartphone" class="img-fluid me-5" height="200px" width="200px">
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide">
+          <div class="banner-content d-flex justify-content-between align-items-center p-4 rounded-3"
+               style="background-color:#1f2a48; color:white;">
+            <div class="ms-5">
+              <h4>Top Laptops Online</h4>
+              <h1>LAPTOP DEALS</h1>
+              <p>UP to 60% OFF</p>
+            </div>
+            <div>
+              <img src="/Images/laptop2.png" alt="Laptop" class="img-fluid me-5" height="200px" width="200px">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slider Buttons -->
+      <button class="slider-btn prev">&#10094;</button>
+      <button class="slider-btn next">&#10095;</button>
+
+    </div>
+  </div>
+</section>
+  <!-- banner end -->
+  
+  <!-- Top products start -->
+  
+  <!-- Top products end -->
+  
+  <!-- card start -->
+
+  <!-- Deals Section -->
+  <div class="deals-header">
+    <h5 class="ms-5">Grab the best deal on <span style="color: #10B981;">Smartphones</span></h5>
+    <a href="#" class="view-all btn btn-sm" style="background: #10B981; color:white;">View All <span><i class="fa-solid fa-arrow-right-long"></i></span></a>
+  </div>
+ 
+
+  <div class="container mt-4">
+    <div class="deals-row">
+      <div class="card-deals">
+        <div class="discount-badge">56% OFF</div>
+        <div class="card-img">
+          <img src="/images/1.webp" alt="Galaxy S22">
+        </div>
+        <div class="product-name">Galaxy S22 Ultra</div>
+        <div class="price">
+          ₹32999 <span class="old-price">₹74999</span>
+        </div>
+        hr
+        <div class="save">Save - ₹32999</div>
+      </div>
+
+      <div class="card-deals">
+        <div class="discount-badge">56% OFF</div>
+        <div class="card-img">
+          <img src="/images/2.jpg" alt="Galaxy M13">
+        </div>
+        <div class="product-name">Galaxy M13 (4GB | 64 GB)</div>
+        <div class="price">
+          ₹10499 <span class="old-price">₹14999</span>
+        </div>
+        <div class="save">Save - ₹4500</div>
+      </div>
+
+      <div class="card-deals">
+        <div class="discount-badge">56% OFF</div>
+        <div class="card-img">
+          <img src="/images/3.jpg" alt="Galaxy M33">
+        </div>
+        <div class="product-name">Galaxy M33 (4GB | 64 GB)</div>
+        <div class="price">
+          ₹16999 <span class="old-price">₹24999</span>
+        </div>
+        <div class="save">Save - ₹8000</div>
+      </div>
+
+      <div class="card-deals">
+        <div class="discount-badge">56% OFF</div>
+        <div class="card-img">
+          <img src="/Images/4.jpg" alt="Galaxy M53">
+        </div>
+        <div class="product-name">Galaxy M53 (4GB | 64 GB)</div>
+        <div class="price">
+          ₹31999 <span class="old-price">₹40999</span>
+        </div>
+        <div class="save">Save - ₹9000</div>
+      </div>
+
+      <div class="card-deals">
+        <div class="discount-badge">56% OFF</div>
+        <div class="card-img">
+          <img src="/Images/5.jpg" alt="Galaxy S22 Ultra">
+        </div>
+        <div class="product-name">Galaxy S22 Ultra</div>
+        <div class="price">
+          ₹67999 <span class="old-price">₹85999</span>
+        </div>
+        <div class="save">Save - ₹18000</div>
+      </div>
+    </div>
+
+  </div>
+  <!-- card end -->
+
+  <!-- short from start -->
+  <div class="container my-4">
+    <div class="category-header d-flex justify-content-between align-items-center">
+      <h5>Shop From <span style="color:#10B981">Top Categories</span></h5>
+      <a href="#" class="view-all btn btn-sm" style="background: #10B981; color:white;">View All <i class="fa-solid fa-arrow-right-long"></i></a>
+    </div>
+   
+
+    <div class="category-list mt-5">
+      <div class="category-item active" data-aos="fade-down" data-aos-duration="1500">
+        <div class="category-circle">
+          <img src="/images/phone.png" alt="Mobile">
+        </div>
+        <p>Mobile</p>
+      </div>
+
+      <div class="category-item" data-aos="fade-up" data-aos-duration="1500">
+        <div class="category-circle">
+          <img src="/images/tv.png" alt="Cosmetics">
+        </div>
+        <p>Television</p>
+      </div>
+
+      <div class="category-item" data-aos="fade-down" data-aos-duration="1500">
+        <div class="category-circle">
+          <img src="/images/earbuds.png" alt="Electronics">
+        </div>
+        <p>Earbuds</p>
+      </div>
+
+      <div class="category-item" data-aos="fade-up" data-aos-duration="1500">
+        <div class="category-circle">
+          <img src="/images/washing.jpg" alt="Furniture">
+        </div>
+        <p>Washing Machine</p>
+      </div>
+
+      <div class="category-item" data-aos="fade-down" data-aos-duration="1500">
+        <div class="category-circle">
+          <img src="/images/mixer.png" alt="Watches">
+        </div>
+        <p>Mixer</p>
+      </div>
+
+      <div class="category-item" data-aos="fade-up" data-aos-duration="1500">
+        <div class="category-circle">
+          <img src="/images/speaker.png" alt="Decor">
+        </div>
+        <p>Sound</p>
+      </div>
+
+      <div class="category-item" data-aos="fade-down" data-aos-duration="1500">
+        <div class="category-circle">
+          <img src="/images/w.png" alt="Accessories">
+        </div>
+        <p>Smart Watches</p>
+      </div>
+      <div class="category-item" data-aos="fade-down" data-aos-duration="1500">
+        <div class="category-circle">
+          <img src="/images/dryer.png" alt="Accessories">
+        </div>
+        <p>Hair Dryer</p>
+      </div>
+      <div class="category-item" data-aos="fade-down" data-aos-duration="1500">
+        <div class="category-circle">
+          <img src="/images/appliance.png" alt="Accessories">
+        </div>
+        <p>Appliances</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- short from end -->
+
+  <!-- electronic brand start -->
+   <div class="container my-4">
+  <div class="brand-header d-flex justify-content-between align-items-center">
+    <h5>Top <span style="color:#10B981">Electronics Brands</span></h5>
+    <a href="#" class="view-all btn btn-sm" style="background: #10B981; color:white;">View All <i class="fa-solid fa-arrow-right-long"></i></a>
+  </div>
+
+  <div class="brand-slider">
+
+    <!-- Apple -->
+    <div class="brand-card apple">
+      <div class="brand-left">
+        <span class="brand-tag">IPHONE</span>
+        <img src="/images/iphonelogo.png" class="brand-logo">
+        <p>UP to <strong>80% OFF</strong></p>
+      </div>
+      <img src="/images/iphone.png" class="brand-product">
+    </div>
+
+    <!-- Realme -->
+    <div class="brand-card realme">
+      <div class="brand-left">
+        <span class="brand-tag">REALME</span>
+        <img src="/images/realmelogo.png" class="brand-logo">
+        <p>UP to <strong>80% OFF</strong></p>
+      </div>
+      <img src="/images/realme.png" class="brand-product">
+    </div>
+
+    <!-- Xiaomi -->
+    <div class="brand-card xiaomi">
+      <div class="brand-left">
+        <span class="brand-tag">XIAOMI</span>
+        <img src="/images/milogo.png" class="brand-logo">
+        <p>UP to <strong>80% OFF</strong></p>
+      </div>
+      <img src="/images/mi.png" class="brand-product">
+    </div>
+
+  </div>
+</div>
+
+  <!-- electronic brand end -->
+ </div>	
+ 
+ 		 <script>
+document.addEventListener("DOMContentLoaded", function() {
+  const slides = document.querySelectorAll('.banner-slider .slide'); // select slides
+  const prevBtn = document.querySelector('.slider-btn.prev');
+  const nextBtn = document.querySelector('.slider-btn.next');
+  let currentIndex = 0;
+  const total = slides.length;
+
+  // Initialize
+  slides.forEach((slide, index) => {
+    slide.style.display = index === 0 ? 'flex' : 'none';
+  });
+
+  // Function to show slide
+  function showSlide(index) {
+    slides.forEach((slide, i) => {
+      slide.style.display = i === index ? 'flex' : 'none';
+    });
+  }
+
+  // Next slide
+  function nextSlide() {
+    currentIndex = (currentIndex + 1) % total;
+    showSlide(currentIndex);
+  }
+
+  // Previous slide
+  function prevSlide() {
+    currentIndex = (currentIndex - 1 + total) % total;
+    showSlide(currentIndex);
+  }
+
+  // Buttons
+  nextBtn.addEventListener('click', nextSlide);
+  prevBtn.addEventListener('click', prevSlide);
+
+  // Auto slide every 5 seconds
+  setInterval(nextSlide, 5000);
+});
+</script>
+		</main>
+
+		
+	</body>
+</html>

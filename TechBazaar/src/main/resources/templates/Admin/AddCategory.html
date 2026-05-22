@@ -1,0 +1,59 @@
+	<html th:replace="~{Admin/Adminbase::layout(~{::main})}">
+	<body>
+		<main>
+			<div class="row">
+				<div class="col-sm-6 mx-auto">
+					<div class="card shadow">
+						<div class="card-header bg-success">
+							<h5 class="text-center text-white m-0">Add Product Category</h5>
+						</div>
+						<div class="card-body px-4">
+							<form action="" method="post" th:object="${dto}">
+								<div class="mt-3">
+									<label>Enter Category Name :</label>
+									<input th:field="${dto.categoryName}" type="text" class ="form-control" required placeholder="Category Name....">
+								</div>
+								<div class="mt-3">
+									<label>Enter Description :</label>
+									<textarea th:field="${dto.description}" type="text" class ="form-control" required placeholder="Description...."></textarea>
+								</div>
+								<div class="mt-3 text-center">
+									<button class="btn btn-success" type="submit">Add Catergory</button>
+								</div>
+							</form>
+						</div>
+					</div>
+				</div>
+				<div class="col-sm-10 mx-auto">
+					<div class="card shadow">
+						<div class="card-header bg-success">
+							<h5 class="text-center text-white">Manage Product Categories</h5>
+						</div>
+						<div class="card-body">
+							<table class= "table table-bordered">
+						<thead>
+							<tr>
+								<th>Sr No.</th>
+								<th>Category Name</th>
+								<th>Category Description</th>
+								<th>Status</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr th:each="category, srno : ${categories}">
+								<td th:text="${srno.index+1}"></td>
+								<td th:text="${category.categoryName}"></td>
+								<td th:text="${#strings.abbreviate(category.description,50)}"></td>
+								<td>
+									 <a th:href="@{'CategoryStatus/'+${category.id}}" onclick="return confirm('Are you sure want to update category')" class="btn btn-sm" th:classppend="${category.active ? 'btn-success' : 'btn-danger'}" th:text="${category.active}"></a>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+						</div>
+					</div>
+				</div>
+			</div>
+		</main>
+	</body>
+</html>

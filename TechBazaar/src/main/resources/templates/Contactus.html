@@ -1,0 +1,170 @@
+<html th:replace="~{base::layout(~{::main})}">
+<body>
+<main>
+
+<style>
+
+/* ===== BACKGROUND ===== */
+.contact-section {
+    background: linear-gradient(135deg, #f0fdf4, #ecfeff);
+    padding: 80px 0;
+}
+
+/* ===== MAIN CARD ===== */
+.contact-card {
+    background: white;
+    border-radius: 24px;
+    padding: 50px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.08);
+    position: relative;
+}
+
+/* ===== FORM ===== */
+.form-control {
+    border-radius: 12px;
+    padding: 12px;
+    border: 1px solid #e5e7eb;
+    background: #f9fafb;
+}
+
+.form-control:focus {
+    border-color: #10b981;
+    box-shadow: 0 0 10px rgba(16,185,129,0.25);
+}
+
+/* ===== BUTTON ===== */
+.btn-emerald {
+    background: linear-gradient(135deg, #059669, #10b981);
+    border: none;
+    border-radius: 14px;
+    padding: 13px;
+    transition: 0.3s;
+}
+
+.btn-emerald:hover {
+    transform: scale(1.05);
+}
+
+/* ===== FLOATING INFO CARDS ===== */
+/* ===== TOP INFO BAR ===== */
+.info-floating {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+/* ===== INFO BOX ===== */
+.info-box {
+    flex: 1;
+    background: rgba(255,255,255,0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 14px;
+    padding: 14px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    transition: 0.3s;
+    font-size: 14px;
+}
+
+/* Hover */
+.info-box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(16,185,129,0.25);
+}
+
+/* Icons */
+.info-box i {
+    display: block;
+    font-size: 18px;
+    margin-bottom: 5px;
+    color: #059669;
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:768px){
+    .info-floating{
+        flex-direction: column;
+    }
+}
+
+
+</style>
+
+<div class="contact-section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+
+        <div class="contact-card">
+
+          <h3 class="mb-4 text-success text-center">
+            Contact Us
+          </h3>
+           <!-- FLOATING INFO -->
+          <div class="info-floating">
+    <div class="info-box">
+        <i class="fa-solid fa-envelope"></i>
+        support@techbazaar.com
+    </div>
+
+    <div class="info-box">
+        <i class="fa-solid fa-phone"></i>
+        +91 98765 43210
+    </div>
+
+    <div class="info-box">
+        <i class="fa-solid fa-location-dot"></i>
+        Lucknow, India
+    </div>
+</div>
+
+
+
+
+
+          <form th:object="${dto}" action="/AddEnquiry" method="post">
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <input th:field="*{name}" type="text" class="form-control" placeholder="Full Name">
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <input th:field="*{contactNo}" type="text" class="form-control" placeholder="Contact Number">
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <input th:field="*{email}" type="email" class="form-control" placeholder="Email Address">
+            </div>
+
+            <div class="mb-3">
+              <input th:field="*{title}" type="text" class="form-control" placeholder="Title">
+            </div>
+
+            <div class="mb-3">
+              <textarea th:field="*{message}" rows="4" class="form-control" placeholder="Message"></textarea>
+            </div>
+
+            <div class="d-grid">
+              <button type="submit" class="btn btn-emerald">
+                Send Message
+              </button>
+            </div>
+
+          </form>
+
+         
+         
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+</body>
+</html>

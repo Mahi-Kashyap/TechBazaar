@@ -1,0 +1,64 @@
+<html th:replace="~{Admin/Adminbase::layout(~{::main})}">
+	<body>
+		<main>
+			<div class="row">
+				<div class="col-sm-12">
+					<div class="card shadow">
+						<div class="card-header bg-primary">
+							<h4 class="text-center m-0 text-white">Manage Seller</h4>
+						</div>
+						<div class="card-body">
+							<div class="table-responsive">
+								<div class="table table-bordered">					
+								<table>
+									<thead>
+										<tr>
+											<th>Sr No.</th>
+											<th>Profile pic</th>
+											<th>Name</th>
+											<th>Gender</th>
+											<th>Contact No.</th>
+											<th>Email</th>
+											<th>Address</th>
+											<th>Aadhar Card No.</th>
+											<th>GST No.</th>
+											<th>Pan Card No.</th>
+											<th>Reg.s Date</th>
+											<th>User Status</th>
+											<th>Action</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr th:each="seller,srno : ${sellers}">
+											<td th:text="${srno.index+1}"></td>
+											<td class="text-center">
+												<img alt="Image not found" th:src="@{${seller.profilePic != NULL} ? '/ProfilePic/'+${seller.profilePic} : '../assets/img/user_img.jpg'}" height="50px" width="50px" class="profile-img" style="cursor:pointer;">
+											</td>
+											<td th:text="${seller.name}"></td>
+											<td th:text="${seller.gender}"></td>
+											<td th:text="${seller.contactNo}"></td>
+											<td th:text="${seller.email}"></td>
+											<td th:text="${seller.address}"></td>
+											<td th:text="${seller.aadharNo}"></td>
+											<td th:text="${seller.gstno}"></td>
+											<td th:text="${seller.panCard}"></td>
+											<td th:text="${#temporals.format(seller.regDate, 'dd-MMM-yyyy hh:mm')}"></td>
+											<td>
+											 	<a th:href="@{'UpdateUserStatus/'+${seller.id}}" onclick="return confirm('Are you want to update user status')" class="btn btn-sm" th:classappend="${seller.userStatus.name()=='UNBLOCKED' ? 'btn-info':'btn-danger'}" th:text="${seller.userStatus}"></a>
+											</td>
+											<td>
+											<!-- <a href="#" style="color:green; font-size:18px" ><i class="fa-solid fa-pen-to-square"></i></a> -->
+											<a th:href="@{'DeleteUser/'+${seller.id}}" onclick="return confirm ('Are you sure want to delete')" style="color:red; font-size:18px"><i class="fa-solid fa-trash-can"></i></a>
+											</td>
+										</tr>
+									</tbody>
+									</table>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</main>
+	</body>
+</html>

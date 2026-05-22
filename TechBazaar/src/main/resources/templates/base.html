@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" th:fragment="layout(content)">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech Bazaar Project</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+
+</head>
+
+<body  id="top">
+  <!-- header start -->
+  <div class="container-fluid  py-1 tb-top-strip " style="background:#1F2937; color:white">
+    <div class="row">
+      <div class="col-sm-6">
+        <p class="mb-0 ms-5"><i class="fa fa-shopping-cart" style="color:#10B981;"></i> Welcome to TechBazaar</p>
+      </div>
+      <div class="col-sm-6 d-flex justify-content-center gap-4 small">
+        <span><i class="fa-solid fa-location-dot" style="color:#10B981;"></i> Deliver to 423651</span>
+        <span><i class="fa-solid fa-truck-fast" style="color:#10B981;"></i> Track your order</span>
+        <span><i class="fa-solid fa-gift" style="color:#10B981;"></i> All Offers</span>
+      </div>
+    </div>
+  </div>
+  <!-- header end -->
+
+  <!-- nav start -->
+  <div class="container mt-3 py-3">
+    <div class="row align-items-center">
+
+      <div class="col-md-1">
+        <button class="btn btn-outline-secondary" data-bs-toggle="offcanvas" data-bs-target="#techOffcanvas">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+      <div class="offcanvas offcanvas-start" tabindex="-1" id="techOffcanvas" style="background-color: rgb(230, 228, 228);">
+        <div class="offcanvas-header">
+          <h5 class="offcanvas-title fw-bold"><span style="color:#10B981;">Tech</span>Bazaar</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+
+        <div class="offcanvas-body">
+          <ul class="list-unstyled offcanvas-menu">
+            <li><a href="/" class="shadow"><i class="fa-solid fa-house"></i> Home</a></li>
+            <li><a href="/Orders" class="shadow"><i class="fa fa-list-alt"></i> Orders</a></li>
+            <li><a href="/Products" class="shadow"><i class="fa fa-cube"></i> Products</a></li>
+            <li><a href="/Services" class="shadow"><i class="fa fa-cogs"></i> Services</a></li>
+            <li><a href="/Aboutus" class="shadow"> <i class="fa fa-info-circle"></i> About us</a></li>
+            <li><a href="/Contactus" class="shadow"><i class="fa fa-phone"></i> Contact us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-2 fw-bold fs-4 ">
+        <span style="color:#10B981;">Tech</span>Bazaar
+      </div>
+
+    <div class="col-md-5">
+  <div class="search-wrapper">
+    <input type="text" class="form-control search-input rounded-5"
+           placeholder="Search electronics products and more...">
+  </div>
+</div>
+
+      <div class="col-md-4 d-flex justify-content-end gap-3 align-items-center header-links">
+        <a th:if="${session.loggedInUser== null}" href="/Login" class="btn-sign"><i class="fa-regular fa-circle-user" style="color:#10B981;"></i> Sign Up/Sign In</a>
+       <div class="dropdown">
+  		<a th:if="${session.loggedInUser != null}" href="#" class="btn-cart dropdown-toggle"
+    			 data-bs-toggle="dropdown" aria-expanded="false">
+   		 <i class="fa-solid fa-user" style="color:#10B981;"></i> Profile
+  		</a>
+  <ul class="dropdown-menu" aria-labelledby="profileDropdown">
+    <li><a class="dropdown-item mx-auto" href="/User/Profile"><i class="fa-solid fa-user"></i> View Profile</a></li>
+    <li><a class="dropdown-item mx-auto" href="/User/ChangePassword"> <i class="fa-solid fa-key"></i> Change Password</a></li>
+        <li><a class="dropdown-item mx-auto" href="/User/ManageAddress"> <i class="fa-solid fa-location"></i> Manage Address</a></li>
+    <li><a class="dropdown-item mx-auto" href="/User/logout"><i class="fa-solid fa-sign-out-alt"></i> Logout</a></li>
+  </ul>
+</div>
+       
+        <a  href="/ViewCart" class="btn-cart"><i class="fa-solid fa-cart-shopping" style="color:#10B981;"></i> Cart<span th:text="${cartItemCount}" id="cartItemCount" class="position-absolute top translate-middle badge bg-danger rounded-pill"></span></a>
+      </div>
+
+
+    </div>
+  </div>
+  <!-- nav end -->
+
+ <!-- Main Content start -->
+ <div class="main" th:replace="${content}"> 
+ </div>
+ 
+ <!-- Main Content end -->
+
+
+
+
+
+  <!-- footer start -->
+  <footer class="footer">
+    <div class="footer-container">
+
+      <!-- About -->
+      <div class="footer-col">
+        <h4><span style="color:#10B981;">Tech</span>Bazaar</h4>
+        <p>
+          Your one-stop destination for latest electronics, gadgets
+          and accessories at best prices.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Shop</a></li>
+          <li><a href="#">Categories</a></li>
+          <li><a href="#">Offers</a></li>
+        </ul>
+      </div>
+
+      <!-- Support -->
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <p>Email: kashyapmaahi974@gmail.com</p>
+        <p>Phone: +91 8948591175</p>
+
+        <div class="social-icons">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      © 2026 TechBazaar | All Rights Reserved | Design & Developed by Mahi Kashyap
+    </div>
+  </footer>
+
+  <!-- footer end -->
+  <script type="text/javascript">
+  var msg ="[[${msg}]]";
+  if(msg!="")
+	  {
+	  alert(msg);
+	  }
+  </script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+  AOS.init();
+</script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script type="text/javascript" src="/js/main.js"></script>
+
+<a href="#top" id="scrollTopBtn">
+  <i class="fa-solid fa-arrow-up"></i>
+</a>
+
+</body>
+
+</html>

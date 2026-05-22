@@ -1,0 +1,56 @@
+<html th:replace="~{Admin/Adminbase::layout(~{::main})}">
+	<body>
+		<main>
+			<div class="row">
+				<div class="col-sm-12">
+					<div class="card shadow">
+						<div class="card-header bg-primary">
+							<h4 class="text-center m-0 text-white">Manage User</h4>
+						</div>
+						<div class="card-body">
+							<div class="table-responsive">
+								<div class="table table-bordered">					
+								<table>
+									<thead>
+										<tr>
+											<th>Sr No.</th>
+											<th>Profile pic</th>
+											<th>Name</th>
+											<th>Gender</th>
+											<th>Contact No.</th>
+											<th>Email</th>
+											<th>Reg.s Date</th>
+											<th>User Status</th>
+											<th>Action</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr th:each="user,srno : ${users}">
+											<td th:text="${srno.index+1}"></td>
+											<td class="text-center">
+												<img alt="Image not found" th:src="@{${user.profilePic != NULL} ? '/ProfilePic/'+${user.profilePic} : '../assets/img/user_img.jpg'}" height="50px" width="50px" class="profile-img" style="cursor:pointer;">
+											</td>
+											<td th:text="${user.name}"></td>
+											<td th:text="${user.gender}"></td>
+											<td th:text="${user.contactNo}"></td>
+											<td th:text="${user.email}"></td>
+											<td th:text="${#temporals.format(user.regDate, 'dd-MMM-yyyy hh:mm')}"></td>
+											<td>
+											 	<a th:href="@{'UpdateUserStatus/'+${user.id}}" class="btn btn-sm" th:classappend="${user.userStatus.name()=='UNBLOCKED' ? 'btn-info':'btn-danger'}" th:text="${user.userStatus}"></a>
+											</td>
+											<td>
+											<!-- <a href="#" style="color:green; font-size:18px" ><i class="fa-solid fa-pen-to-square"></i></a> -->
+											<a th:href="@{'DeleteUser/'+${user.id}}" style="color:red; font-size:18px"><i class="fa-solid fa-trash-can"></i></a>
+											</td>
+										</tr>
+									</tbody>
+									</table>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</main>
+	</body>
+</html>

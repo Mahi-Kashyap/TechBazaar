@@ -1,0 +1,230 @@
+<html>
+<body>
+<main>
+    <style>
+        /* Fonts & Reset */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f5f7fb;
+            color: #111827;
+        }
+
+        main {
+            padding: 50px 15px;
+        }
+
+        /* Container */
+        .feedback-container {
+            max-width: 750px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            padding: 40px 30px;
+        }
+
+        .feedback-container h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+            color: #111827;
+        }
+
+        /* Form */
+        .feedback-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .feedback-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #111827;
+        }
+
+        .feedback-form input,
+        .feedback-form textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 1px solid #d1d5db;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .feedback-form input:focus,
+        .feedback-form textarea:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 5px rgba(37,99,235,0.3);
+        }
+
+        .feedback-form textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* Stars */
+        .stars {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+        }
+
+        .stars input {
+            display: none;
+        }
+
+        .stars label {
+            font-size: 26px;
+            color: #ccc;
+            cursor: pointer;
+            margin-left: 5px;
+            transition: 0.2s;
+        }
+
+        .stars input:checked ~ label,
+        .stars label:hover,
+        .stars label:hover ~ label {
+            color: #FFD700;
+        }
+
+        /* Button */
+        .submit-btn {
+    display: block;
+    width: 100%;
+    padding: 14px 0;
+    background: #10B981; /* emerald green */
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    background: #059669; /* dark emerald on hover */
+}
+
+        /* Reviews Section */
+        .reviews {
+            margin-top: 50px;
+        }
+
+        .reviews h3 {
+            margin-bottom: 25px;
+            font-size: 22px;
+            text-align: center;
+            color: #111827;
+        }
+
+        .review-card {
+            background: #f9fafb;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            transition: 0.3s;
+        }
+
+        .review-card:hover {
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .review-card h4 {
+            margin-bottom: 8px;
+            color: #1f2937;
+        }
+
+        .review-rating {
+            color: #FFD700;
+            margin-bottom: 10px;
+        }
+
+        .review-card p {
+            font-size: 14px;
+            color: #374151;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .feedback-container {
+                padding: 30px 20px;
+            }
+
+            .feedback-container h2 {
+                font-size: 24px;
+            }
+
+            .reviews h3 {
+                font-size: 20px;
+            }
+        }
+    </style>
+
+    <div class="feedback-container">
+        <h2>Feedback & Reviews</h2>
+
+        <!-- Feedback Form -->
+        <form th:action="@{/submit}" method="POST" class="feedback-form" th:object="${dto}" enctype="multipart/form-data">
+           <!--  <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" placeholder="Your Name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="Your Email" required>
+            </div> -->
+
+		   <input type="hidden" name="orderId" th:value="${orderId}">
+          <div class="form-group">
+                <label for="rating">Rating</label>
+                <div class="stars">
+                    <input th:field="*{rating}" type="radio" id="star5" name="rating" value="5"><label for="star5">★</label>
+                    <input th:field="*{rating}" type="radio" id="star4" name="rating" value="4"><label for="star4">★</label>
+                    <input th:field="*{rating}" type="radio" id="star3" name="rating" value="3"><label for="star3">★</label>
+                    <input th:field="*{rating}" type="radio" id="star2" name="rating" value="2"><label for="star2">★</label>
+                    <input th:field="*{rating}" type="radio" id="star1" name="rating" value="1"><label for="star1">★</label>
+                </div>
+            </div> 
+
+            <div class="form-group">
+                <label for="comment">Comment</label>
+                <textarea th:field="*{message}" id="comment" name="comment" placeholder="Write your feedback..." required></textarea>
+            </div>
+             <div class="form-group">
+        <label for="photo">Upload Photo (optional)</label>
+        <input th:field="*{pic}" type="file" id="photo" name="photo" accept="image/*">
+    </div>
+            <button type="submit" class="submit-btn">Submit Feedback</button>
+        </form>
+
+        <!-- Existing Reviews -->
+  <!--       <div class="reviews">
+            <h3>User Reviews</h3>
+            <div class="review-card">
+                <h4>John Doe</h4>
+                <div class="review-rating">★★★★☆</div>
+                <p>Great service and quick response!</p>
+            </div>
+            <div class="review-card">
+                <h4>Jane Smith</h4>
+                <div class="review-rating">★★★★★</div>
+                <p>Loved the experience, will recommend!</p>
+            </div>
+        </div> -->
+    </div>
+</main>
+</body>
+</html>
