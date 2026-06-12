@@ -1,17 +1,31 @@
 # TechBazaar - Full Stack Ecommerce Application
 
-TechBazaar is a full-stack e-commerce application developed using Java, Spring Boot, MySQL, HTML, CSS, JavaScript, and Bootstrap. The application provides an online shopping platform where users can browse products, manage their accounts, and interact with a responsive user interface.
+TechBazaar is a full-stack e-commerce application built using Java, Spring Boot, Spring Security, JWT Authentication, MySQL, HTML, CSS, JavaScript, and Bootstrap. The platform provides a secure and scalable online shopping experience with role-based access control for users and administrators.
 
 ## 🚀 Features
 
+### User Features
+
 * User Registration & Login
-* Product Management
-* Product Categories
-* Shopping Cart Functionality
+* JWT-Based Authentication
+* Browse Products
+* Product Search & Categories
+* Shopping Cart Management
 * Responsive User Interface
-* Database Integration
-* CRUD Operations
-* Secure Backend Architecture
+
+### Admin Features
+
+* Product Management (Add, Update, Delete)
+* Category Management
+* User Management
+* Secure Admin Dashboard
+
+### Security Features
+
+* Spring Security Integration
+* JWT Authentication & Authorization
+* Role-Based Access Control (Admin/User)
+* Secure API Endpoints
 
 ## 🛠 Tech Stack
 
@@ -27,31 +41,38 @@ TechBazaar is a full-stack e-commerce application developed using Java, Spring B
 * Java
 * Spring Boot
 * Spring MVC
+* Spring Security
 * Spring Data JPA
 
 ### Database
 
 * MySQL
 
+### API Development
+
+* RESTful APIs
+* JSON Data Exchange
+
 ## 📚 Key Learning Outcomes
 
 * Java Backend Development
 * Spring Boot Framework
-* RESTful Web Applications
-* Database Integration with MySQL
-* CRUD Operations
-* Full Stack Development
+* Spring Security
+* JWT Authentication
+* REST API Development
+* Database Design & Management
+* Full Stack Application Development
 
-## 📂 Project Structure
+## 📂 Project Architecture
 
-* Frontend (HTML, CSS, JavaScript, Bootstrap)
-* Backend (Spring Boot)
-* Database (MySQL)
+Frontend → REST APIs → Spring Boot Backend → MySQL Database
 
 ## 👩‍💻 Author
 
 Mahi Kashyap
 
-🎓 B.Tech CSE  Student
+🎓 B.Tech CSE Student
 
 💻 Aspiring Software Developer
+
+☕ Java | Spring Boot | Full Stack Development
