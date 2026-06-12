@@ -1,31 +1,17 @@
 # TechBazaar - Full Stack Ecommerce Application
 
-TechBazaar is a full-stack e-commerce application built using Java, Spring Boot, Spring Security, JWT Authentication, MySQL, HTML, CSS, JavaScript, and Bootstrap. The platform provides a secure and scalable online shopping experience with role-based access control for users and administrators.
+TechBazaar is a full-stack e-commerce application developed using Java, Spring Boot, MySQL, HTML, CSS, JavaScript, and Bootstrap. The application provides an online shopping platform where users can browse products, manage their accounts, and interact with a responsive user interface.
 
 ## 🚀 Features
 
-### User Features
-
 * User Registration & Login
-* JWT-Based Authentication
-* Browse Products
-* Product Search & Categories
-* Shopping Cart Management
+* Product Management
+* Product Categories
+* Shopping Cart Functionality
 * Responsive User Interface
-
-### Admin Features
-
-* Product Management (Add, Update, Delete)
-* Category Management
-* User Management
-* Secure Admin Dashboard
-
-### Security Features
-
-* Spring Security Integration
-* JWT Authentication & Authorization
-* Role-Based Access Control (Admin/User)
-* Secure API Endpoints
+* Database Integration
+* CRUD Operations
+* Secure Backend Architecture
 
 ## 🛠 Tech Stack
 
@@ -41,31 +27,26 @@ TechBazaar is a full-stack e-commerce application built using Java, Spring Boot,
 * Java
 * Spring Boot
 * Spring MVC
-* Spring Security
 * Spring Data JPA
 
 ### Database
 
 * MySQL
 
-### API Development
-
-* RESTful APIs
-* JSON Data Exchange
-
 ## 📚 Key Learning Outcomes
 
 * Java Backend Development
 * Spring Boot Framework
-* Spring Security
-* JWT Authentication
-* REST API Development
-* Database Design & Management
-* Full Stack Application Development
+* RESTful Web Applications
+* Database Integration with MySQL
+* CRUD Operations
+* Full Stack Development
 
-## 📂 Project Architecture
+## 📂 Project Structure
 
-Frontend → REST APIs → Spring Boot Backend → MySQL Database
+* Frontend (HTML, CSS, JavaScript, Bootstrap)
+* Backend (Spring Boot)
+* Database (MySQL)
 
 ## 👩‍💻 Author
 
@@ -74,5 +55,3 @@ Mahi Kashyap
 🎓 B.Tech CSE Student
 
 💻 Aspiring Software Developer
-
-☕ Java | Spring Boot | Full Stack Development
